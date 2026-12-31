@@ -153,3 +153,14 @@ body:not(.w-window) #frame{opacity:0}
 #veil{background:#0b1a2999;-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#dock,.sheet,#worlds button,.icon-btn{background:#0c1a27eb}}
 @media (prefers-reduced-transparency:reduce){#dock,.sheet,#worlds button,.icon-btn{background:#0c1a27f5;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* الشاشات القصيرة: اللوحة المفتوحة تأخذ مكان العوالم والحالة */
+@media (max-height:640px){
+  .bottom:has(.sheet:not([hidden])) #worlds,.bottom:has(.sheet:not([hidden])) #status{display:none}
+  .bottom .sheet{max-height:calc(100dvh - 150px);margin-bottom:28px}
+}
+@media (max-height:460px){
+  .top h1{font-size:24px}#subtitle{display:none}
+  #worlds{margin-bottom:22px}#worlds button{height:36px;flex-basis:36px}
+  .bottom .sheet{max-height:calc(100dvh - 128px)}
+}

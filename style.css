@@ -128,3 +128,28 @@ body:not(.w-window) #frame{opacity:0}
 
 @media (max-height:640px){h1{font-size:30px}#hint{display:none}.sheet{max-height:36vh}.mark svg{width:130px;height:130px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.ring{display:none}.drop{animation:none!important}}
+
+/* ---------- الزجاج الناعم ---------- */
+:root{--glass:linear-gradient(160deg,#ffffff24,#ffffff0d 45%,#ffffff17);--edge:#ffffff2e;--line:#ffffff24;--raise:#ffffff14;
+--frost:blur(26px) saturate(180%);--shine:inset 0 1px 0 #ffffff47,inset 0 -1px 0 #ffffff14,0 10px 30px #0005}
+#dock,.sheet,.icon-btn,#worlds button,#hint,#status:not(:empty),#silent{background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--shine)}
+#dock{border-radius:38px;padding:9px 8px}
+.sheet{border-radius:34px;background:linear-gradient(160deg,#ffffff21,#0b192694 38%,#0b1926a8)}
+.icon-btn{border-radius:50%}
+#status:not(:empty){padding:3px 14px;border-radius:99px;color:#ffffffd1;box-shadow:none;margin-bottom:2px}
+#status:empty{display:none}
+#hint{left:50%;right:auto;translate:-50% 0;white-space:nowrap;padding:6px 16px;border-radius:99px;color:#ffffffd1;box-shadow:none}
+#silent{padding:8px 20px;border-radius:99px;text-decoration:none;color:#ffffffc7;margin-top:10px}
+#worlds button[aria-pressed=true]{background:linear-gradient(160deg,#fff6,#fff0 55%),color-mix(in srgb,var(--accent) 72%,transparent);border-color:#ffffff59;color:#14100a}
+.tool{color:#ffffffb8;border-radius:28px}
+.tool[aria-pressed=true]{background:#ffffff1f;box-shadow:inset 0 1px 0 #ffffff33;color:var(--accent)}
+#play,#enter:not(:disabled),.chips button[aria-pressed=true],.scale button[aria-pressed=true]{background:linear-gradient(160deg,#fff8,#fff0 55%),color-mix(in srgb,var(--accent) 86%,transparent);border:1px solid #ffffff66}
+#play{box-shadow:inset 0 1px 0 #fff9,inset 0 -6px 14px #0000001f,0 8px 30px color-mix(in srgb,var(--accent) 45%,transparent)}
+.chips button,.scale button,.tile,.item,.slide{background-color:#ffffff12;border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff1f}
+.tile{border-radius:24px}.item,.slide{border-radius:22px}
+.tile[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+.slide::before{background:linear-gradient(#ffffff2e,#ffffff05),color-mix(in srgb,var(--accent) 40%,transparent)}
+.sheet p,.item small,.slide output{color:#ffffffc2}
+#veil{background:#0b1a2999;-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#dock,.sheet,#worlds button,.icon-btn{background:#0c1a27eb}}
+@media (prefers-reduced-transparency:reduce){#dock,.sheet,#worlds button,.icon-btn{background:#0c1a27f5;-webkit-backdrop-filter:none;backdrop-filter:none}}

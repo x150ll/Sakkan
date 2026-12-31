@@ -3,47 +3,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="عوالم صوتية حية للنوم والاسترخاء: نافذة ماطرة، بحر تحت القمر، نار في الصحراء، وفجر الأهوار.">
+<meta name="theme-color" content="#07121c">
 <title>سَكَن</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/192.png">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
-<canvas id="gl" aria-label="المشهد"></canvas>
-<div id="frame" aria-hidden="true"><i class="l"></i><i class="r"></i><i class="t"></i><i class="s"></i></div>
-<div id="hint">امسح الزجاج بإصبعك</div>
-<div id="breath" hidden>شهيق</div>
+<body>
 
-<header class="ui">
-  <div><h1>سَكَن</h1><p id="subtitle"></p></div>
-  <button class="round" data-sheet="info" aria-label="ماذا يقول العلم" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg></button>
+<canvas id="gl" aria-label="المشهد"></canvas>
+<div id="frame" aria-hidden="true"><i class="l"></i><i class="r"></i><i class="t"></i></div>
+<div id="shade" aria-hidden="true"></div>
+<div id="hint"></div>
+<div id="breath" hidden><span></span></div>
+
+<header class="ui top">
+  <div class="brand"><h1>سَكَن</h1><p id="subtitle"></p></div>
+  <div class="corner">
+    <button class="icon-btn" data-sheet="info" aria-label="ماذا يقول العلم" data-icon="info"></button>
+    <button class="icon-btn" id="hide" aria-label="إخفاء الواجهة" data-icon="expand"></button>
+  </div>
 </header>
-<nav class="ui" id="worlds" aria-label="العوالم"></nav>
 
 <div class="ui bottom">
-  <section class="sheet" id="mix" hidden>
-    <h2>الخلّاط</h2>
-    <div class="chips" id="presets"></div>
-    <div id="sliders"></div>
-    <h3>هندسة الصوت</h3>
-    <div id="studio"></div>
-  </section>
-  <section class="sheet" id="lib" hidden>
-    <h2>المكتبة</h2>
-    <p>أضف أي صوت إلى العالم الذي أنت فيه.</p>
-    <div id="library"></div>
+  <section class="sheet" id="mix" hidden><h2>الخلّاط</h2><div class="chips" id="presets"></div><div id="sliders"></div><h3>هندسة الصوت</h3><div id="studio"></div></section>
+  <section class="sheet" id="lib" hidden><h2>المكتبة</h2><p>أضف أي صوت إلى العالم الذي أنت فيه.</p><div id="library"></div></section>
+  <section class="sheet" id="timer" hidden><h2>مؤقت النوم</h2><div class="chips" id="times"></div><p>يخفت الصوت تدريجياً في آخر دقيقتين ثم يتوقف.</p></section>
+  <section class="sheet" id="more" hidden>
+    <h2>المزيد</h2>
+    <button class="item" id="breathBtn" aria-pressed="false" data-icon="breath"><span>تمرين التنفس<small>شهيق 4 ثوانٍ، زفير 6</small></span></button>
+    <button class="item" data-sheet="lab" data-icon="chart"><span>مختبرك<small>قيّم هدوءك قبل الجلسة وبعدها</small></span></button>
+    <button class="item" id="offline" data-icon="down"><span>حفظ للعمل بلا إنترنت<small id="offlineState">ينزّل كل الأصوات على جهازك</small></span></button>
   </section>
   <section class="sheet" id="lab" hidden>
     <h2>مختبرك</h2>
-    <p>ما مدى هدوئك الآن، قبل الجلسة؟ (5 أهدأ)</p>
-    <div class="scale" id="before"></div>
-    <p>وبعدها؟</p>
-    <div class="scale" id="after"></div>
-    <p>متوسط التغير لكل عالم:</p>
-    <p id="results"></p>
-    <p>هذا سجل شخصي يبقى على جهازك، وليس قياساً علمياً.</p>
-  </section>
-  <section class="sheet" id="timer" hidden>
-    <h2>مؤقت النوم</h2>
-    <div class="chips" id="times"></div>
-    <p>يخفت الصوت تدريجياً في آخر دقيقتين ثم يتوقف.</p>
+    <p>ما مدى هدوئك قبل الجلسة؟ (5 أهدأ)</p><div class="scale" id="before"></div>
+    <p>وبعدها؟</p><div class="scale" id="after"></div>
+    <p>متوسط التغير لكل عالم:</p><p id="results"></p>
+    <p>سجل شخصي يبقى على جهازك، وليس قياساً علمياً.</p>
   </section>
   <section class="sheet" id="info" hidden>
     <h2>ماذا يقول العلم</h2>
@@ -51,23 +49,39 @@
     <p>تحليل لعدة دراسات (مجلة Stress، 2024) وجد أن أصوات الطبيعة أفضل من الهدوء في النبض وضغط الدم والتنفس، ولم يجد فرقاً في الشعور بالتوتر.</p>
     <span class="tag open">غير محسوم</span>
     <p>دراسة صغيرة في 2026 وجدت أن الضجيج الوردي المستمر طوال الليل قلل نوم الأحلام قرابة 19 دقيقة. لذلك المؤقت مفعّل من البداية، والأفضل أن يبقى الصوت منخفضاً.</p>
-    <p>التسجيلات من مجموعة مشروع Moodist المفتوح، برخصة Pixabay أو CC0، ولم تُختبر هي نفسها في دراسة. وهذا الموقع ليس علاجاً للأرق أو القلق.</p>
+    <p>التسجيلات من مجموعة مشروع Moodist المفتوح، ولم تُختبر هي نفسها في دراسة. وهذا الموقع ليس علاجاً للأرق أو القلق.</p>
   </section>
-  <div id="status" aria-live="polite">اضغط لتسمع المطر</div>
-  <div class="chips" id="tools">
-    <button type="button" data-sheet="lib" aria-pressed="false">المكتبة</button>
-    <button type="button" data-sheet="lab" aria-pressed="false">مختبرك</button>
-  </div>
+
+  <div id="status" aria-live="polite"></div>
+  <nav id="worlds" aria-label="العوالم"></nav>
   <div id="dock">
-    <button class="round" data-sheet="mix" aria-label="الخلّاط" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M3 9h4M10 15h4M17 8h4"/></svg></button>
-    <button class="round" data-sheet="timer" aria-label="مؤقت النوم" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.500 10.500z"/></svg></button>
-    <button id="play" aria-label="تشغيل"><svg id="ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="44"/></svg><svg id="icon" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button>
-    <button class="round" id="breathBtn" aria-label="تمرين التنفس" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="9"/></svg></button>
-    <button class="round" id="hide" aria-label="إخفاء الواجهة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button class="tool" data-sheet="mix" data-icon="mix"><small>الخلّاط</small></button>
+    <button class="tool" data-sheet="lib" data-icon="grid"><small>المكتبة</small></button>
+    <div id="core"><canvas id="viz" width="260" height="260" aria-hidden="true"></canvas><button id="play" aria-label="تشغيل"></button></div>
+    <button class="tool" data-sheet="timer" data-icon="moon"><small>المؤقت</small></button>
+    <button class="tool" data-sheet="more" data-icon="dots"><small>المزيد</small></button>
   </div>
+</div>
+
+<div id="veil" aria-hidden="true"><b></b><i></i></div>
+
+<div id="intro">
+  <div class="mark">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="ring r1" cx="100" cy="118" r="26"/><circle class="ring r2" cx="100" cy="118" r="50"/><circle class="ring r3" cx="100" cy="118" r="76"/>
+      <path class="drop" d="M100 76c9 13 16 22 16 30a16 16 0 0 1-32 0c0-8 7-17 16-30z"/>
+    </svg>
+  </div>
+  <h1>سَكَن</h1>
+  <p>أماكن هادئة تسمعها وتراها</p>
+  <div class="bar"><i id="progress"></i></div>
+  <button id="enter" disabled>يُحضّر المكان…</button>
+  <button id="silent">ادخل بلا صوت</button>
 </div>
 
 <script src="js/window-scene.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/app.js"></script>
+</body>
+</html>

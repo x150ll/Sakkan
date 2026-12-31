@@ -36,6 +36,7 @@ const Sound = (() => {
     limit.threshold.value = -3; limit.ratio.value = 20; limit.knee.value = 0; limit.attack.value = .002; limit.release.value = .15;
     chain(input, filter('highpass', 30), filter('lowshelf', 180), tone, fader, glue, limit, meter, ac.destination);
     send = gain(space);
+    meter.fftSize = 256; meter.smoothingTimeConstant = .82;
     reverbs = [0, 1].map(() => { const conv = ac.createConvolver(), g = gain(0); chain(send, conv, g, input); return { conv, g }; });
   }
 
@@ -221,7 +222,17 @@ const Sound = (() => {
     has: id => channels.has(id) && !channels.get(id).dying,
     ids: () => [...channels.keys()].filter(k => !channels.get(k).dying),
     trigger: (id, delay) => { const ch = channels.get(id); return playing && ch ? fire(ch, delay) : null; },
-    fade: v => fader && ramp(fader.gain, v, .4),
+    /* خفوت المؤقت مجدول على ساعة الصوت، فيعمل حتى لو نامت الصفحة */
+    schedule: seconds => {
+      if (!fader) return;
+      const t = ac.currentTime, g = fader.gain;
+      g.cancelScheduledValues(t);
+      if (!seconds) { g.setTargetAtTime(1, t, .3); return; }
+      const tail = Math.min(120, seconds);
+      g.setValueAtTime(tail / 120, t);
+      g.setValueAtTime(tail / 120, t + seconds - tail);
+      g.linearRampToValueAtTime(0, t + seconds);
+    },
     setTone: v => { toneVal = v; if (ac) ramp(tone.frequency, toneHz(), .1); },
     setWidth: v => { width = v; channels.forEach(c => c.w.set(v)); },
     setSpace: v => { space = v; if (ac) ramp(send.gain, v); },

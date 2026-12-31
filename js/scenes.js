@@ -50,6 +50,18 @@ void main(){
     c+=vec3(.55,.66,.68)*(edge+lace*.3)*(.45+A*.7);
     c=mix(c,vec3(.09,.2,.27),exp(-d*38.)*.8);
   }
+  {
+    vec2 o=vec2(-.27+.02*sin(T*.05),hz+.004+.003*sin(T*.9));vec2 q=p-o;
+    q.y-=q.x*.04*sin(T*.7);
+    float hull=step(abs(q.x),.055+q.y*1.6)*step(-.014,q.y)*step(q.y,.002);
+    float mast=step(abs(q.x-.006),.0016)*step(0.,q.y)*step(q.y,.07);
+    float sail=step(.008,q.x)*step(q.x,.008+(.066-q.y)*.55)*step(.008,q.y)*step(q.y,.066);
+    c=mix(c,vec3(.012,.022,.033),max(max(hull,mast),sail*.9));
+    vec2 lamp=o+vec2(-.028,.012);
+    c+=vec3(1.,.66,.28)*(smoothstep(.006,.002,length(p-lamp))+exp(-length(p-lamp)*55.)*.5);
+    float below=lamp.y-p.y-.02;
+    c+=vec3(.9,.55,.2)*step(0.,below)*exp(-below*16.)*smoothstep(.012,0.,abs(p.x-lamp.x+.008*sin(p.y*240.+T*3.)))*.6;
+  }
   finish(c);
 }`;
 
@@ -153,6 +165,16 @@ void main(){
     vec2 o=vec2(mod(T*.035+fi*.045+.3*h(vec2(floor(T/40.),1.)),1.8)-.9,.36+.05*sin(fi*2.3)+fi*.012+.008*sin(T*.7+fi));
     vec2 q=p-o;float wing=abs(q.x)*(.35+.35*sin(T*6.+fi*1.3));
     c=mix(c,vec3(.08,.1,.12),smoothstep(.0035,.0015,abs(q.y-wing))*step(abs(q.x),.017));}
+  {
+    float x=mod(T*.012+.25,1.7)-.85;vec2 q=p-vec2(x,hz-.095+.002*sin(T*1.3));
+    float k=q.x/.13;float deck=-.008+.03*pow(abs(k),3.);
+    float hull=step(abs(k),1.)*step(q.y,deck)*step(deck-.017*(1.-k*k*.7),q.y);
+    float man=step(length((q-vec2(.035,.075))*vec2(1.,1.)),.011)+step(abs(q.x-.035+(q.y-.03)*.1),.012*(1.-clamp(q.y/.09,0.,.6)))*step(-.008,q.y)*step(q.y,.066);
+    vec2 pa=q-vec2(.055,.05),ba=vec2(.045,-.085);float pole=step(length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),-.4,1.)),.0022);
+    c=mix(c,vec3(.035,.045,.048),clamp(hull+man+pole,0.,1.));
+    float wake=step(abs(q.y+.03+.003*sin(q.x*140.+T*4.)),.0022)*step(abs(k+.4),1.1);
+    c+=vec3(.5,.36,.22)*wake*.35;
+  }
   c=mix(c,vec3(.12,.15,.14),reeds(p,-.3,38.,.3,3.,.3));
   c=mix(c,vec3(.06,.08,.07),reeds(p,-.6,28.,.55,7.,.27));
   c=mix(c,vec3(.018,.026,.022),reeds(p,-1.1,19.,1.05,11.,.34));

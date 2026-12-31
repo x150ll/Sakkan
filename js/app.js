@@ -6,6 +6,35 @@ const store = {
   set: (k, v) => { try { localStorage.setItem('sakan-' + k, JSON.stringify(v)); } catch (e) {} }
 };
 
+/* ---------- الأيقونات ---------- */
+const P = d => `<path d="${d}"/>`;
+const C = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
+const drops = P('M7 15l-1.5 4M12 16l-1.5 4M17 15l-1.5 4');
+const cloud = P('M7 13a4 4 0 0 1 0-8 5.500 5.500 0 0 1 10.500 1.500A3.300 3.300 0 0 1 17 13z');
+const ICONS = {
+  info: C(12, 12, 9) + P('M12 11v6M12 7.500v.1'), expand: P('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'),
+  mix: P('M6 4v6M6 14v6M12 4v2M12 10v10M18 4v10M18 18v2') + C(6, 12, 2) + C(12, 8, 2) + C(18, 16, 2),
+  grid: P('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'), moon: P('M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z'),
+  dots: C(5, 12, 1.4) + C(12, 12, 1.4) + C(19, 12, 1.4), breath: C(12, 12, 3) + C(12, 12, 9), chart: P('M4 20h16M7 17v-5M12 17V6M17 17v-8'),
+  down: P('M12 4v11M7 11l5 5 5-5M5 20h14'), play: P('M8 5.500l11 6.500-11 6.500z'), pause: P('M7 5h3.500v14H7zM13.500 5H17v14h-3.500z'),
+  window: P('M5 21V9a7 7 0 0 1 14 0v12zM12 2.500V21M5 13h14'), sea: P('M3 15c3-3 6 3 9 0s6 3 9 0M3 20c3-3 6 3 9 0s6 3 9 0') + C(16, 7, 3.500),
+  desert: P('M12 3c1 4 5 5 5 9a5 5 0 0 1-10 0c0-3 3-4 5-9zM5 21l14-3M5 18l14 3'), marsh: P('M6 21V8M12 21V4M18 21v-9M6 8c-1-2 0-4 0-4s1 2 0 4zM12 8c-1-2 0-4 0-4s1 2 0 4zM3 21h18'),
+  rain: cloud + drops, heavy: cloud + P('M6 15l-2 6M10 15l-2 6M14 15l-2 6M18 15l-2 6'), thunder: cloud + P('M12.500 14l-3 4h4l-2 4'),
+  wind: P('M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7'), desertwind: P('M3 7h10a2.500 2.500 0 1 0-2.500-2.500M3 11h15M2 20c4-6 9-6 13-2 2-2 4-2 7 0'),
+  waves: P('M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0'), river: P('M8 3c-4 6 6 8 0 18M16 3c-4 6 6 8 0 18'),
+  droplets: P('M9 4c3 4 5 6.500 5 9a5 5 0 0 1-10 0c0-2.500 2-5 5-9zM17 3c2 2.500 3 4 3 5.500a3 3 0 0 1-6 0'),
+  fire: P('M12 3c1 5 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 2 2 2s0-4 1-7z'), reeds: P('M7 21c0-7-1-11-3-13M12 21V6M17 21c0-7 1-11 3-13M12 9V3'),
+  birds: P('M3 10c3-3 6-2 8 1 2-3 5-4 8-1M9 17c2-2 3-1 4 .5 1-1.500 2-2.500 4-.5'), gulls: P('M2 9q5-6 10 1q5-7 10-1M7 17q2.500-3 5 0q2.500-3 5 0'),
+  frogs: C(8, 8, 3) + C(16, 8, 3) + P('M4 13c0 4 3 7 8 7s8-3 8-7M9 15q3 2 6 0'), crickets: P('M7 15c0-4 3-7 7-7s5 2 5 4-2 4-5 4H7zM9 16l-3 4M13 16l1 4M16 9l3-6M14 8l-1-5'),
+  owl: P('M6 6l2 2h8l2-2v8a6 6 0 0 1-12 0z') + C(9.500, 12, 1.8) + C(14.500, 12, 1.8), wolf: P('M5 3l4 5h6l4-5v9l-7 9-7-9zM10 14h.1M14 14h.1'),
+  cafe: P('M5 9h11v5a5.500 5.500 0 0 1-11 0zM16 10h2a2.500 2.500 0 0 1 0 5h-2M8 3v3M12 3v3'), library: P('M5 4v16M9 4v16M13 5l4 15M3 20h18'),
+  train: P('M6 4h12v12H6zM6 10h12M8 20l2-4M16 20l-2-4') + C(9, 13, .6) + C(15, 13, .6), bowl: P('M3 12h18c-1 5-4 8-9 8s-8-3-9-8zM9 8q3-3 6 0M7 5q5-4 10 0'),
+  chimes: P('M4 5h16M7 5v10M12 5v14M17 5v8M12 2v3'), white: P('M3 12h2l1-5 2 10 2-12 2 14 2-12 2 10 2-7 1 2h2'),
+  pink: P('M3 12q2-9 4 0t4 0 4 0 3 0 3 0'), brown: P('M3 14c3-10 6-10 9 0s6 6 9-2')
+};
+const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+$$('[data-icon]').forEach(b => b.insertAdjacentHTML('afterbegin', svg(b.dataset.icon)));
+
 /* ---------- الأصوات ---------- */
 const L = (id, name, extra = {}) => ({ id, name, file: id, ...extra });
 const SOUNDS = Object.fromEntries([
@@ -68,56 +97,69 @@ async function apply() {
 
 /* ---------- التشغيل والمؤقت ---------- */
 let minutes = 45, endAt = 0, note = '';
-const PLAY = '<path d="M8 5l11 7-11 7z"/>', PAUSE = '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>';
 function status(message) {
   if (message !== undefined) note = message;
-  let text = 'اضغط لتبدأ، والأفضل بسماعات';
-  const ring = $('#ring circle');
-  ring.style.strokeDashoffset = 276.5;
+  let text = note;
   if (Sound.playing) {
     if (loadingCount) text = 'يحمّل الأصوات…';
-    else if (note) text = note;
-    else if (!endAt) text = 'يعمل بلا مؤقت';
-    else {
-      const left = Math.max(0, (endAt - Date.now()) / 1000);
-      text = `يتوقف بعد ${Math.ceil(left / 60)} دقيقة`;
-      ring.style.strokeDashoffset = 276.5 * (left / (minutes * 60));
-    }
-  } else if (note) text = note;
+    else if (!note && !endAt) text = 'يعمل بلا مؤقت';
+    else if (!note) text = `يتوقف بعد ${Math.ceil(Math.max(0, endAt - Date.now()) / 60000)} دقيقة`;
+  }
   $('#status').textContent = text;
+}
+/* عنصر صامت يُبقي جلسة الوسائط حية فتظهر أزرار التحكم على شاشة القفل */
+const keeper = new Audio();
+keeper.loop = true;
+{
+  const rate = 8000, n = rate * 10, v = new DataView(new ArrayBuffer(44 + n));
+  const str = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, 'RIFF'); v.setUint32(4, 36 + n, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); str(36, 'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  keeper.src = URL.createObjectURL(new Blob([v.buffer], { type: 'audio/wav' }));
+}
+function media() {
+  if (!('mediaSession' in navigator)) return;
+  navigator.mediaSession.metadata = new MediaMetadata({ title: WORLDS[world].title, artist: 'سَكَن', artwork: [{ src: 'icons/512.png', sizes: '512x512', type: 'image/png' }] });
+  navigator.mediaSession.playbackState = Sound.playing ? 'playing' : 'paused';
+}
+function arm() { endAt = minutes ? Date.now() + minutes * 60000 : 0; Sound.schedule(minutes * 60); }
+function playIcon() {
+  $('#play').innerHTML = svg(Sound.playing ? 'pause' : 'play');
+  $('#play').setAttribute('aria-label', Sound.playing ? 'إيقاف' : 'تشغيل');
 }
 async function setPlaying(on) {
   note = '';
+  if (on) keeper.play().catch(() => {}); else keeper.pause();
   await Sound.play(on);
-  $('#icon').innerHTML = on ? PAUSE : PLAY;
-  $('#play').setAttribute('aria-label', on ? 'إيقاف' : 'تشغيل');
-  if (on) {
-    Sound.setRoom(WORLDS[world].room);
-    endAt = minutes ? Date.now() + minutes * 60000 : 0;
-    apply(); poke();
-  }
-  status();
+  playIcon();
+  if (on) { Sound.setRoom(WORLDS[world].room); arm(); apply(); poke(); }
+  media(); status();
 }
 $('#play').onclick = () => setPlaying(!Sound.playing);
-let flashAt = -1e9;
-function onEvent(id) {
-  if (id === 'thunder') flashAt = performance.now();
+if ('mediaSession' in navigator) {
+  const step = d => { const k = Object.keys(WORLDS); go(k[(k.indexOf(world) + d + k.length) % k.length]); };
+  for (const [a, f] of [['play', () => setPlaying(true)], ['pause', () => setPlaying(false)], ['nexttrack', () => step(1)], ['previoustrack', () => step(-1)]]) {
+    try { navigator.mediaSession.setActionHandler(a, f); } catch (e) {}
+  }
 }
+let flashAt = -1e9;
+function onEvent(id) { if (id === 'thunder') flashAt = performance.now(); }
 setInterval(() => {
   if (!Sound.playing) return;
   Sound.update(onEvent);
-  if (endAt) {
-    const left = (endAt - Date.now()) / 1000;
-    if (left <= 0) { setPlaying(false).then(() => status('انتهى المؤقت، نوماً هادئاً')); document.body.classList.remove('quiet'); return; }
-    Sound.fade(Math.min(1, left / 120));
+  if (endAt && Date.now() >= endAt) {
+    setPlaying(false).then(() => status('انتهى المؤقت، نوماً هادئاً'));
+    document.body.classList.remove('quiet');
+    return;
   }
   status();
 }, 500);
 
 /* ---------- الخلاط ---------- */
-function slider(container, id, name, value, onInput) {
-  container.insertAdjacentHTML('beforeend', `<label class="row"><span>${name}</span><input type="range" id="${id}" min="0" max="100" value="${value}" style="--v:${value}%"><output>${value}</output></label>`);
-  $('#' + id).oninput = e => { const v = +e.target.value; e.target.style.setProperty('--v', v + '%'); e.target.nextElementSibling.textContent = v; onInput(v); };
+function slider(container, id, name, value, onInput, icon) {
+  container.insertAdjacentHTML('beforeend', `<label class="slide" style="--v:${value}%"><input type="range" id="${id}" min="0" max="100" value="${value}" aria-label="${name}"><span>${icon ? svg(icon) : ''}${name}</span><output>${value}</output></label>`);
+  $('#' + id).oninput = e => { const v = +e.target.value, l = e.target.parentNode; l.style.setProperty('--v', v + '%'); l.querySelector('output').textContent = v; onInput(v); };
 }
 function chip(container, text, pressed, onClick) {
   const b = document.createElement('button');
@@ -129,7 +171,7 @@ function buildMixer() {
   const box = $('#sliders'), presets = $('#presets');
   box.innerHTML = ''; presets.innerHTML = '';
   for (const [id, v] of Object.entries(mix())) {
-    slider(box, 's-' + id, SOUNDS[id].name, v, x => { mix()[id] = x; if (Sound.playing) Sound.setVolume(id, x); save(); });
+    slider(box, 's-' + id, SOUNDS[id].name, v, x => { mix()[id] = x; if (Sound.playing) Sound.setVolume(id, x); save(); }, id);
   }
   const base = Object.keys(WORLDS[world].mix);
   for (const [name, values] of Object.entries(WORLDS[world].presets)) {
@@ -145,13 +187,15 @@ function buildLibrary() {
   const box = $('#library');
   box.innerHTML = '';
   for (const [group, ids] of GROUPS) {
-    box.insertAdjacentHTML('beforeend', `<h3>${group}</h3><div class="lib chips"></div>`);
+    box.insertAdjacentHTML('beforeend', `<h3>${group}</h3><div class="tiles"></div>`);
     for (const id of ids) {
-      chip(box.lastElementChild, SOUNDS[id].name, id in mix(), b => {
+      const t = chip(box.lastElementChild, '', id in mix(), b => {
         if (id in mix()) delete mix()[id]; else mix()[id] = 45;
         b.setAttribute('aria-pressed', id in mix());
         buildMixer(); apply(); save();
       });
+      t.className = 'tile';
+      t.innerHTML = svg(id) + `<span>${SOUNDS[id].name}</span>`;
     }
   }
 }
@@ -167,7 +211,7 @@ for (const m of [15, 30, 45, 60, 0]) {
   chip($('#times'), m ? m + ' دقيقة' : 'بلا توقف', m === minutes, b => {
     minutes = m;
     $$('#times button').forEach(o => o.setAttribute('aria-pressed', o === b));
-    if (Sound.playing) { endAt = m ? Date.now() + m * 60000 : 0; Sound.fade(1); status(); }
+    if (Sound.playing) { arm(); status(''); }
   });
 }
 
@@ -209,7 +253,7 @@ $('#breathBtn').onclick = () => {
   el.hidden = !on; $('#breathBtn').setAttribute('aria-pressed', on); clearTimeout(breathTimer);
   if (!on) return;
   closeSheets(); $('#hint').style.opacity = 0;
-  const step = inhale => { el.textContent = inhale ? 'شهيق' : 'زفير'; el.className = inhale ? 'in' : 'out'; breathTimer = setTimeout(() => step(!inhale), inhale ? 4000 : 6000); };
+  const step = inhale => { el.firstElementChild.textContent = inhale ? 'شهيق' : 'زفير'; el.className = inhale ? 'in' : 'out'; breathTimer = setTimeout(() => step(!inhale), inhale ? 4000 : 6000); };
   el.className = ''; void el.offsetWidth; step(true);
 };
 let idle;
@@ -278,11 +322,7 @@ if (gl) {
   setup();
   cv.addEventListener('webglcontextlost', e => e.preventDefault());
   cv.addEventListener('webglcontextrestored', setup);
-  let switching;
-  setScene = name => {
-    clearTimeout(switching); cv.style.opacity = 0;
-    switching = setTimeout(() => { shown = name; tap.at = -1e9; cv.style.opacity = 1; }, 750);
-  };
+  setScene = name => { shown = name; tap.at = -1e9; };
   const draw = now => {
     requestAnimationFrame(draw);
     const dt = now - prev; prev = now;
@@ -336,12 +376,94 @@ function show(name) {
   $$('#worlds button').forEach(b => b.setAttribute('aria-pressed', b.dataset.world === name));
   buildMixer(); buildLibrary();
 }
-for (const [key, w] of Object.entries(WORLDS)) {
-  chip($('#worlds'), w.name, false, () => {
-    if (key === world) return;
-    show(key); setScene(key); save();
-    if (Sound.playing) { Sound.setRoom(w.room); apply(); }
-  }).dataset.world = key;
+let moving = false;
+function go(key) {
+  if (key === world || moving) return;
+  moving = true; closeSheets();
+  const veil = $('#veil'), b = $(`[data-world=${key}]`).getBoundingClientRect();
+  veil.style.setProperty('--x', (b.left + b.width / 2) + 'px');
+  veil.style.setProperty('--y', (b.top + b.height / 2) + 'px');
+  veil.firstElementChild.textContent = WORLDS[key].title;
+  veil.className = 'on';
+  setTimeout(() => {
+    show(key); setScene(key); save(); media();
+    if (Sound.playing) { Sound.setRoom(WORLDS[key].room); apply(); }
+  }, 680);
+  setTimeout(() => { veil.className = 'off'; }, 1300);
+  setTimeout(() => { veil.className = ''; moving = false; }, 2000);
 }
+for (const [key, w] of Object.entries(WORLDS)) {
+  const b = chip($('#worlds'), '', false, () => go(key));
+  b.dataset.world = key; b.setAttribute('aria-label', w.title);
+  b.innerHTML = svg(key) + `<span>${w.name}</span>`;
+}
+
+/* ---------- تموج ولمسة اهتزاز لكل زر ---------- */
+addEventListener('pointerdown', e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  const r = b.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2, i = document.createElement('i');
+  i.className = 'ripple';
+  i.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+  b.append(i); setTimeout(() => i.remove(), 700);
+  try { navigator.vibrate?.(8); } catch (err) {}
+});
+
+/* ---------- حلقة الصوت حول زر التشغيل ---------- */
+const viz = $('#viz').getContext('2d'), bins = new Uint8Array(128), bars = new Float32Array(48);
+(function ring(now) {
+  requestAnimationFrame(ring);
+  if (document.body.classList.contains('quiet')) return;
+  viz.clearRect(0, 0, 260, 260);
+  if (Sound.playing && Sound.meter) Sound.meter.getByteFrequencyData(bins);
+  viz.strokeStyle = getComputedStyle(document.body).getPropertyValue('--accent');
+  viz.lineWidth = 4; viz.lineCap = 'round';
+  for (let i = 0; i < 48; i++) {
+    const half = i < 24 ? i : 47 - i;
+    const v = Sound.playing ? bins[1 + half * 2] / 255 : reduced ? 0 : .08 + .05 * Math.sin(now / 700 + i * .5);
+    bars[i] += (v - bars[i]) * .2;
+    const a = i / 48 * Math.PI * 2 - Math.PI / 2, r0 = 86, r1 = r0 + 3 + bars[i] * 22;
+    viz.globalAlpha = .3 + bars[i] * .7;
+    viz.beginPath(); viz.moveTo(130 + Math.cos(a) * r0, 130 + Math.sin(a) * r0); viz.lineTo(130 + Math.cos(a) * r1, 130 + Math.sin(a) * r1); viz.stroke();
+  }
+})(0);
+
+/* ---------- العمل بلا إنترنت ---------- */
+const files = Object.values(SOUNDS).filter(s => s.file).map(s => `sounds/${s.file}.mp3`);
+const worker = 'serviceWorker' in navigator ? navigator.serviceWorker.register('sw.js').catch(() => null) : Promise.resolve(null);
+let downloading = false;
+$('#offline').onclick = async () => {
+  const state = $('#offlineState');
+  if (downloading) return;
+  if (!('caches' in window) || !await worker) { state.textContent = 'هذا المتصفح لا يدعم الحفظ'; return; }
+  downloading = true;
+  try {
+    const cache = await caches.open('sakan-sounds');
+    for (let i = 0; i < files.length; i++) {
+      state.textContent = `ينزّل ${i + 1} من ${files.length}`;
+      if (!await cache.match(files[i])) await cache.add(files[i]);
+    }
+    state.textContent = 'محفوظ، ويعمل الآن بلا إنترنت';
+  } catch (e) { state.textContent = 'تعذّر التنزيل، اضغط للمحاولة ثانية'; }
+  downloading = false;
+};
+
+/* ---------- شاشة التحميل ---------- */
+async function boot() {
+  const first = Object.keys(mix()).map(id => SOUNDS[id].file).filter(Boolean).map(f => `sounds/${f}.mp3`);
+  const jobs = [document.fonts.ready, new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))),
+    ...first.map(u => fetch(u).then(r => r.arrayBuffer()))];
+  let done = 0;
+  const all = Promise.allSettled(jobs.map(j => j.finally(() => { $('#progress').style.transform = `scaleX(${++done / jobs.length})`; })));
+  await Promise.all([Promise.race([all, new Promise(r => setTimeout(r, 12000))]), new Promise(r => setTimeout(r, 1800))]);
+  $('#enter').disabled = false;
+  $('#enter').textContent = 'ادخل إلى السَّكينة';
+}
+function enter(sound) { $('#intro').classList.add('gone'); if (sound) setPlaying(true); }
+$('#enter').onclick = () => enter(true);
+$('#silent').onclick = () => enter(false);
+
 show(world);
+playIcon();
 status();
+boot();
